@@ -36,6 +36,15 @@ app = Flask(__name__,template_folder="../frontend/templates",static_folder="../f
 app.secret_key = 'secureProgrammingKey'
 
 
+#On every route (except '/') we check permissions if a guest isn't supposed to be there
+#We use stored procedures for each function, and always use '?' in them to prevent injection
+#Passwords are stored securely as hashes
+#Features are locked behind roles
+#Flask sessions manage all session info
+#User input is validated before being used
+#Session history and audit logs are maintained
+
+
 @app.route('/')
 def index():
     if 'loggedin' in session:

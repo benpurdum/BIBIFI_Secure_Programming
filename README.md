@@ -1,5 +1,6 @@
 # BIBIFI_Secure_Programming
 Build It, Break It, Fix It project for Kent State Secure Programming, Fall 2026.
+
 **Team Members:** Ben Purdum & Zoe Eigenbrod
 
 This is built like an art gallery. Users can move between rooms to view different pictures. They can also view events happening in the gallery. Employees can make events and see where people move, and admins can make users, rooms, and view session history.

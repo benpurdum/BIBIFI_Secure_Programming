@@ -7,20 +7,20 @@ This is built like an art gallery. Users can move between rooms to view differen
 
 (All photos on the application were taken by Ben Purdum)
 
-# How to Run the Program
+## How to Run the Program
 in the root directory, run
 
 ```docker compose up --build```
 
 `database.db` is already initialized with `scheme.sql` and `seed.sql`, so you don't have to modify that.
 
-# Tech Stack
+## Tech Stack
 Python 3.12, Flask, SQLite, Werkzeug, Pytest, Docker
 
-# Architecture
+## Architecture
 Browser → Flask routes → SQL stored procedures → SQLite database
 
-# Database
+## Database
 SQLite is used for the database, and has tables including:
 * users
 * persons
@@ -29,12 +29,12 @@ SQLite is used for the database, and has tables including:
 * sessions
 * auditLogs
 
-# Roles
+## Roles
 * Guest: Can browse galleries and view events
 * Employee: Can create events and view movement log
 * Admin: Can create rooms, users, and has access to all logs
 
-# API Endpoints
+## API Endpoints
 * /login
 * /login/logout
 * /home
@@ -47,11 +47,11 @@ SQLite is used for the database, and has tables including:
 * /create_room
 * /audit_log
 
-# Testing
+## Testing
 ``python -m pytest tests/functional/test_routes.py``
 ``python -m pytest tests/security/test_security.py``
 
-# Security Controls 
+## Security Controls 
 * Passwords are hashed
 * SQL queries parameterized
 * Routes check user roles

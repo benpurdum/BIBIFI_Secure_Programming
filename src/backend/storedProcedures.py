@@ -184,3 +184,21 @@ def getRoomNames():
 
     db.close()
     return rooms
+
+def isSessionActive(sessionID, userID):
+    db = get_db_connection()
+
+    result = db.execute(
+        """
+        SELECT 1 FROM sessions
+        WHERE sessionID = ?
+        AND userID = ?
+        AND logoutTime IS NULL
+        AND logoutDate IS NULL
+        """,
+        (sessionID, userID)
+    ).fetchone()
+
+    db.close()
+
+    return result is not None

@@ -5,6 +5,8 @@ from pathlib import Path
 from datetime import datetime, timedelta
 from functools import wraps
 from werkzeug.security import check_password_hash, generate_password_hash
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
 
 from storedProcedures import (
     insertUser,
@@ -19,7 +21,8 @@ from storedProcedures import (
     viewAllUsers,
     seeCurrentRoom,
     getSessions,
-    getRoomNames
+    getRoomNames,
+    isSessionActive
 )
 
 DATABASE_PATH = (
@@ -33,7 +36,35 @@ def get_db_connection():
     return db
 
 app = Flask(__name__,template_folder="../frontend/templates",static_folder="../frontend/static")
-app.secret_key = 'secureProgrammingKey'
+app.secret_key = os.environ["FLASK_SECRET_KEY"]
+
+limiter = Limiter(
+    get_remote_address,
+    app=app,
+    default_limits=[]
+)
+
+@app.before_request
+def validate_session():
+    # Login and static files must remain accessible.
+    if request.endpoint in ['login', 'static']:
+        return
+
+    # No session means the user is not logged in.
+    if 'loggedin' not in session:
+        return
+
+    sessionID = session.get('sessionID')
+    userID = session.get('id')
+
+    # Check whether the database session is still active.
+    if not sessionID or not userID:
+        session.clear()
+        return redirect(url_for('login'))
+
+    if not isSessionActive(sessionID, userID):
+        session.clear()
+        return redirect(url_for('login'))
 
 
 #On every route (except '/') we check permissions if a guest isn't supposed to be there
@@ -54,6 +85,7 @@ def index():
 
 # Login
 @app.route('/login', methods=['GET', 'POST'])
+@limiter.limit("5 per minute", methods=["POST"])
 def login():
     msg = ''
 
@@ -282,7 +314,7 @@ def create_room():
         return render_template('error.html', msg="Name too long")
     numPeople = "0"
     art = request.form['art']
-    if len(name)>30:
+    if len(art)>30:
         return render_template('error.html', msg="Art name too long")
 
     createRoom(name, numPeople, art)
@@ -290,13 +322,19 @@ def create_room():
     return redirect(url_for('home'))
 
 # Logout
-@app.route('/login/logout')
+@app.route('/login/logout', methods=['POST'])
 def logout():
     if 'loggedin' in session and 'sessionID' in session:
         now = datetime.now()
-        endSession(session['sessionID'], now.strftime('%H:%M:%S'), now.strftime('%Y-%m-%d'))
+
+        endSession(
+            session['sessionID'],
+            now.strftime('%H:%M:%S'),
+            now.strftime('%Y-%m-%d')
+        )
 
     session.clear()
+
     return redirect(url_for('login'))
 
 

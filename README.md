@@ -8,7 +8,11 @@ This is built like an art gallery. Users can move between rooms to view differen
 (All photos on the application were taken by Ben Purdum)
 
 ## How to Run the Program
-in the root directory, run
+in the root directory, create a file called ".env"
+
+In the terminal, run ```python -c "import secrets; print(secrets.token_hex(32))```
+
+In the .env file, add ```FLASK_SECRET_KEY=the_output_from_the_previous_command```
 
 ```docker compose up --build```
 

@@ -4,7 +4,7 @@ CREATE TABLE IF NOT EXISTS "auditLogs" (
 	"time"	TEXT,
 	"date"	TEXT,
 	"fromRoom"	TEXT,
-	"toRoom"	TEXT,
+	"toRoom"	TEXT
 );
 CREATE TABLE IF NOT EXISTS "galleryEvents" (
 	"eventID"	INTEGER,

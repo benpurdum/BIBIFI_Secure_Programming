@@ -74,6 +74,9 @@ def validate_session():
 #Flask sessions manage all session info
 #User input is validated before being used
 #Session history and audit logs are maintained
+#User inputs are validated properly
+#Database is set up securely through docker
+#Ratelimiting prevents repeated login attempts
 
 
 @app.route('/')
